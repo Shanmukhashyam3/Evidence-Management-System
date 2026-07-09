@@ -1,0 +1,8 @@
+{
+  "name": "hello-eth",
+  "version": "1.0.0",
+  "dependencies": {
+    "solc": "^0.8.11",
+    "truffle": "5.4.29"
+  }
+}
