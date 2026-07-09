@@ -15,17 +15,23 @@ global usersList, evidenceList
 #function to call contract
 def getContract():
     global contract, web3
-    blockchain_address = 'http://127.0.0.1:9545'
-    web3 = Web3(HTTPProvider(blockchain_address))
-    web3.eth.defaultAccount = web3.eth.accounts[0]
-    compiled_contract_path = 'Evidence.json' #Evidence contract file
-    deployed_contract_address = '0xcA1912cF8068C313A925e330888f33C6b3Fd0bFA' #contract address
-    with open(compiled_contract_path) as file:
-        contract_json = json.load(file)  # load contract info as JSON
-        contract_abi = contract_json['abi']  # fetch contract's abi - necessary to call its functions
-    file.close()
-    contract = web3.eth.contract(address=deployed_contract_address, abi=contract_abi)
-getContract()
+    try:
+        blockchain_address = 'http://127.0.0.1:9545'
+        web3 = Web3(HTTPProvider(blockchain_address))
+        web3.eth.defaultAccount = web3.eth.accounts[0]
+
+        with open('Evidence.json') as file:
+            contract_json = json.load(file)
+
+        contract = web3.eth.contract(
+            address='0xcA1912cF8068C313A925e330888f33C6b3Fd0bFA',
+            abi=contract_json['abi']
+        )
+
+    except Exception as e:
+        print("Blockchain connection failed:", e)
+        contract = None
+# getContract()
 
 def getUsersList():
     global usersList, contract
@@ -54,8 +60,8 @@ def getEvidenceList():
         witness_phone = contract.functions.getWitnesscontact(i).call()
         crime_date = contract.functions.getCrimedate(i).call()
         evidenceList.append([cid, officer, crime, details, evidence_details, area, witness, witness_phone, crime_date])
-getUsersList()
-getEvidenceList()
+# getUsersList()
+# getEvidenceList()
 
 def ViewEvidence(request):
     if request.method == 'GET':
